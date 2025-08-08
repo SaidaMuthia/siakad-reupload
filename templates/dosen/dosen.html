@@ -1,0 +1,46 @@
+{% extends 'layouts/base.html' %}
+{% set page_active = 'dosen' %}
+
+{% block _content %}
+<h1 class="my-2">Data Dosen</h1>
+<a href="{{ url_for('dosenapp.tambah_dosen') }}" class="btn btn-warning my-2">Tambah Dosen</a>
+<table class="table my-2">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Foto Profil</th>
+            <th>Nama Lengkap</th>
+            <th>Jurusan</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- ketik ppy -->
+        <!-- ketik py -->
+        <!-- klo dalam kutip pakai ctrl + space -->
+        {% for dt in data %}
+        <tr>
+            <td> {{ loop.index }} </td>
+            <td>
+                <img src="{{ dt.url_foto }}" width="50px" alt="">
+            </td>
+            <td>{{ dt.nama_lengkap }}</td>
+            <td>{{ dt.jurusan }}</td>
+            <td>
+                {% if dt.is_active == True %}
+                <div class="badge bg-success">Aktif</div>
+                {% else %}
+                <div class="badge bg-danger">Tidak Aktif</div>
+                {% endif %}
+            </td>
+            <td>
+                <a href="/dosen/hapus/{{ dt.id }}" class="btn btn-danger btn-sm">Hapus</a>
+                <a href="/dosen/edit/{{ dt.id }}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="/dosen/lihat/{{ dt.id }}" class="btn btn-info btn-sm">Lihat</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

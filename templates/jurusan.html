@@ -1,0 +1,50 @@
+{% extends 'layouts/base.html' %}
+{% set page_active = 'jurusan' %}
+
+{% block _content %}
+<div class="row gy-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <strong>Tambah Jurusan</strong>
+            </div>
+            <div class="card-body">
+                <form action="" method="post">
+                    <div class="mb-3">
+                        <label for="nama_jurusan" class="form-label">Nama Jurusan</label>
+                        <input type="text" id="nama_jurusan" name="nama_jurusan" class="form-control" placeholder="Masukkan Nama Jurusan" required>
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-sm btn-primary w-100">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Jurusan</th>
+                            <th>Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dt in data %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ dt.nama_jurusan }}</td>
+                            <td><a href="/jurusan/hapus/{{ dt.id }}" class="btn btn-sm btn-danger">Hapus</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'layouts/base.html' %}
+
+{% block _content %}
+<!-- <form class="mx-5 px-5" action="" method="">
+    <h1>Log In</h1>
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" id="username" name="username" class="form-control" required placeholder="Masukkan username">
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="text" id="password" name="password" class="form-control" required placeholder="Masukkan password">
+    </div>
+    <div class="checkbox mb-3">
+        <label>
+            <input type="checkbox" value="remember-me"> Ingat akun
+        </label>
+    </div>
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Log in</button>
+    </div>
+</form> -->
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-6">
+        <div class="card p-4">
+            <div class="card-body">
+                <h3 class="text-center">Masuk</h3>
+                <p class="text-center mb-3"><strong>Silahkan masuk ke akun Anda</strong></p>
+                <form action="" method="post">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="username" placeholder="Masukkan Username" name="username" required>
+                        <label for="username">Username</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="password" placeholder="Masukkan Password" name="password" required>
+                        <label for="password">Password</label>
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </div>
+                </form>
+                <p  class="text-center">Belum Punya Akun? <a href="{{ url_for('authapp.register') }}">Register</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
